@@ -9,7 +9,7 @@ export function describeRepoResources(): RepoResourcesDescription {
 			},
 			'pg-public': {
 				binding: { host: 'pg-public.local', port: 5432 },
-				env: { DATABASE_URL: 'postgres://app:app@pg-public.local:5432/app' },
+				env: { DATABASE_URL_PUBLIC: 'postgres://app:app@pg-public.local:5432/app' },
 			},
 		},
 		provides: {
@@ -44,7 +44,7 @@ export async function finalizeRepoResourceSetup(
 			resources[name] = {
 				...resolved,
 				env: {
-					DATABASE_URL: `postgres://app:app@${resolved.binding.host}:${String(resolved.binding.port)}/app`,
+					DATABASE_URL_PUBLIC: `postgres://app:app@${resolved.binding.host}:${String(resolved.binding.port)}/app`,
 				},
 			};
 			continue;
