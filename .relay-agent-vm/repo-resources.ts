@@ -28,20 +28,12 @@ export function describeRepoResources(): RepoResourcesDescription {
 export async function finalizeRepoResourceSetup(
 	input: FinalizeRepoResourceSetupInput,
 ): Promise<RepoResourcesFinal> {
-	const resources: Record<
-		string,
-		{
-			readonly binding: ResourceBinding;
-			readonly target: ResourceBinding;
-			readonly env?: ResourceEnv;
-		}
-	> = {};
+	const resources: Record<string, FinalizedResource> = {};
 
 	for (const [name, resolved] of Object.entries(input.selectedResources)) {
 		if (name === 'redis') {
 			resources[name] = {
-				binding: resolved.binding,
-				target: resolved.target,
+				...resolved,
 				env: {
 					REDIS_URL: `redis://${resolved.binding.host}:${String(resolved.binding.port)}`,
 				},
@@ -50,8 +42,7 @@ export async function finalizeRepoResourceSetup(
 		}
 		if (name === 'pg-public') {
 			resources[name] = {
-				binding: resolved.binding,
-				target: resolved.target,
+				...resolved,
 				env: {
 					DATABASE_URL: `postgres://app:app@${resolved.binding.host}:${String(resolved.binding.port)}/app`,
 				},
